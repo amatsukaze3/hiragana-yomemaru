@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ChevronRight, Eraser, House, Play, RotateCcw, Volume2 } from 'lucide-react'
+import { ChevronRight, Eraser, House, Play, RotateCcw, Volume2, Zap } from 'lucide-react'
 import { Card } from '../components/Card'
 import { Confetti, Hanamaru } from '../components/Celebrate'
 import { MicBadge } from '../components/MicStatus'
@@ -39,7 +39,11 @@ const TEST_N = 9
 
 type Phase = 'intro' | 'learn' | 'perfect'
 
-export function Batchiri({ pick, onExit }: { pick: WeakPick; onExit: () => void }) {
+/**
+ * chosen：3もじを じぶんで えらんだ とき（「じゃままるくんモード」の 単独アプリ `src/jamamaru/`）。
+ * 「にがてな もじ」の 言いかたを やめ、はじめの 画面から すぐ バトルにも いける。
+ */
+export function Batchiri({ pick, onExit, chosen = false }: { pick: WeakPick; onExit: () => void; chosen?: boolean }) {
   const kana = pick.kana
   const [phase, setPhase] = useState<Phase>('intro')
   const [step, setStep] = useState(0)
@@ -73,9 +77,9 @@ export function Batchiri({ pick, onExit }: { pick: WeakPick; onExit: () => void 
 
   // はじめの あいさつ
   useEffect(() => {
-    const t = window.setTimeout(() => sayBt('intro'), 300)
+    const t = window.setTimeout(() => sayBt(chosen ? 'chosen' : 'intro'), 300)
     return () => window.clearTimeout(t)
-  }, [])
+  }, [chosen])
 
   // ステップや もじが かわったら：ずんだもんの セリフ → もじの よみ（ステップによる）→ マイクで きく
   useEffect(() => {
@@ -263,7 +267,7 @@ export function Batchiri({ pick, onExit }: { pick: WeakPick; onExit: () => void 
             onExit()
           }}
           className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-amber-200 bg-white text-stone-600"
-          aria-label="メニューへ"
+          aria-label={chosen ? 'もじを えらぶ' : 'メニューへ'}
         >
           <House size={24} />
         </button>
@@ -277,21 +281,34 @@ export function Batchiri({ pick, onExit }: { pick: WeakPick; onExit: () => void 
             ))}
           </ol>
         ) : (
-          <h2 className="min-w-0 flex-1 truncate text-2xl font-bold text-violet-700">これで ばっちり モード！</h2>
+          <h2 className="min-w-0 flex-1 truncate text-2xl font-bold text-violet-700">{chosen ? 'じゃままるくんモード' : 'これで ばっちり モード！'}</h2>
         )}
-        {phase === 'learn' && <TeacherHelp onPause={voice.pause} onResume={voice.resume} onPass={micStep ? teacherPass : undefined} onHome={onExit} />}
+        {phase === 'learn' && (
+          <TeacherHelp
+            onPause={voice.pause}
+            onResume={voice.resume}
+            onPass={micStep ? teacherPass : undefined}
+            onHome={onExit}
+            pinNote={chosen ? '暗証番号を忘れたときは、ひらがなよめ丸の「カード とうろく」の中で 消せます。' : undefined}
+          />
+        )}
       </header>
 
       {/* はじめ：にがてな もじの しょうかい */}
       {phase === 'intro' && (
-        <main className="flex min-h-0 flex-1 flex-col items-center justify-center gap-5 overflow-y-auto px-4 py-4 text-center" style={{ touchAction: 'pan-y' }}>
-          <Mascot size={110} mood="cheer" />
-          <p className="text-3xl font-bold text-stone-800">にがてな もじは これ！</p>
+        <main
+          className={`flex min-h-0 flex-1 flex-col items-center gap-5 overflow-y-auto px-4 py-4 text-center ${chosen ? '[justify-content:safe_center] [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:py-1' : 'justify-center'}`}
+          style={{ touchAction: 'pan-y' }}
+        >
+          <div className={chosen ? '[@media(max-height:680px)]:hidden' : undefined}>
+            <Mascot size={110} mood="cheer" />
+          </div>
+          <p className="text-3xl font-bold text-stone-800">{chosen ? 'えらんだ もじは これ！' : 'にがてな もじは これ！'}</p>
           <div className="flex gap-4">
             {kana.map((k, i) => (
               <motion.span
                 key={k}
-                className="font-card flex h-28 w-28 items-center justify-center rounded-[26px] border-4 border-violet-300 bg-white text-7xl text-stone-900 shadow-[0_6px_0_#ddd6fe] sm:h-32 sm:w-32 sm:text-8xl"
+                className={`font-card flex h-28 w-28 items-center justify-center rounded-[26px] border-4 border-violet-300 bg-white text-7xl text-stone-900 shadow-[0_6px_0_#ddd6fe] sm:h-32 sm:w-32 sm:text-8xl ${chosen ? '[@media(max-height:500px)]:h-20! [@media(max-height:500px)]:w-20! [@media(max-height:500px)]:text-5xl!' : ''}`}
                 initial={{ y: -40, opacity: 0, rotate: -10 }}
                 animate={{ y: 0, opacity: 1, rotate: 0 }}
                 transition={{ delay: 0.2 + i * 0.18, type: 'spring', stiffness: 260, damping: 14 }}
@@ -300,7 +317,7 @@ export function Batchiri({ pick, onExit }: { pick: WeakPick; onExit: () => void 
               </motion.span>
             ))}
           </div>
-          <ul className="space-y-1 text-lg text-stone-600">
+          <ul className={`space-y-1 text-lg text-stone-600 ${chosen ? '[@media(max-height:500px)]:text-base' : ''}`}>
             <li>イラスト よみ → なぞり よみ → おいかけ よみ → マイク テスト</li>
             <li>
               さいごの <span className="font-bold text-amber-600">カンペキテスト</span>（9もん）が ぜんぶ よめたら おおきな はなまる！
@@ -311,7 +328,11 @@ export function Batchiri({ pick, onExit }: { pick: WeakPick; onExit: () => void 
               {pick.fromLog === 0 ? 'まちがえた もじの きろくが まだ ないので、' : 'まちがえた もじの きろくが まだ すくないので、'}まだ「よめたよ」に なっていない もじも えらんだよ
             </p>
           )}
-          <ActionButton icon={<Play />} label="はじめる" onClick={start} strong />
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <ActionButton icon={<Play />} label="はじめる" onClick={start} strong />
+            {/* れんしゅう ずみの 子は、すぐ バトルから */}
+            {chosen && <ActionButton icon={<Zap />} label="すぐ バトル！" onClick={retest} />}
+          </div>
         </main>
       )}
 
@@ -426,9 +447,9 @@ export function Batchiri({ pick, onExit }: { pick: WeakPick; onExit: () => void 
           <p className="rounded-full bg-amber-100 px-4 py-1 text-lg font-bold text-amber-800">じゃままるくんを やっつけて、よめ丸くんの きんメダルを ゲット！</p>
           <div className="mt-2 flex flex-wrap justify-center gap-3">
             <ActionButton icon={<RotateCcw />} label="もういちど テスト" onClick={retest} />
-            <ActionButton icon={<House />} label="メニューへ" onClick={onExit} strong />
+            <ActionButton icon={<House />} label={chosen ? 'もじを えらぶ' : 'メニューへ'} onClick={onExit} strong />
           </div>
-          <p className="mb-auto text-sm text-stone-400">シューティングや アセスメントで まちがえた もじが、ここに でてくるよ</p>
+          <p className="mb-auto text-sm text-stone-400">{chosen ? 'ちがう 3もじでも やってみよう！' : 'シューティングや アセスメントで まちがえた もじが、ここに でてくるよ'}</p>
         </main>
       )}
 

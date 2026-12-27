@@ -21,7 +21,21 @@ export const openTeacherHelp = () => opener?.()
  * せんせい ヘルプ（一時停止・強制合格）
  * はじめて押したときは、先生が 4けたの暗証番号を 決める。2回目からは 暗証番号を 入れると メニューが ひらく。
  */
-export function TeacherHelp({ onPause, onResume, onPass, onHome, passLabel = 'ごうかくに する' }: { onPause: () => void; onResume: () => void; onPass?: () => void; onHome?: () => void; passLabel?: string }) {
+export function TeacherHelp({
+  onPause,
+  onResume,
+  onPass,
+  onHome,
+  passLabel = 'ごうかくに する',
+  pinNote = '暗証番号を忘れたときは、ホームの「カード とうろく」の中で 消せます。',
+}: {
+  onPause: () => void
+  onResume: () => void
+  onPass?: () => void
+  onHome?: () => void
+  passLabel?: string
+  pinNote?: string
+}) {
   const [mode, setMode] = useState<null | 'setup' | 'confirm' | 'pin' | 'menu'>(null)
   const [first, setFirst] = useState('')
 
@@ -107,7 +121,7 @@ export function TeacherHelp({ onPause, onResume, onPass, onHome, passLabel = '�
                   )}
                 </div>
                 <PassModeSwitch />
-                <p className="text-xs text-stone-400">暗証番号を忘れたときは、ホームの「カード とうろく」の中で 消せます。</p>
+                <p className="text-xs text-stone-400">{pinNote}</p>
               </>
             )}
           </div>

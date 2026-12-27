@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "build:single": "tsc -b && SINGLE=1 vite build",
-    "build:single:shoot": "tsc -b && SINGLE=1 APP=shoot vite build"
+    "build:single:shoot": "tsc -b && SINGLE=1 APP=shoot vite build",
+    "build:single:jama": "tsc -b && SINGLE=1 APP=jama vite build"
   },
   "dependencies": {
     "lucide-react": "^1.65.0",

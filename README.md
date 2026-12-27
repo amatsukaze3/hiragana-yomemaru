@@ -91,3 +91,17 @@
 - 端末に保存するきろくは `flora2:` で始まるキーなので、ほかの アプリの きろくとは まざりません
 
 こえ：VOICEVOX:小夜/SAYO／VOICEVOX:黒沢冴白（ローマ字フローラちゃん おおもじ）
+
+## じゃままるくんモード 単独アプリ（`jamamaru/`）
+
+ひらがなよめ丸の「これで ばっちり モード」だけを、3もじを じぶんで えらんで あそべる アプリにしたもの。
+
+公開ページ：https://amatsukaze3.github.io/hiragana-yomemaru/jamamaru/
+
+- 五十音表から 3もじ えらぶ → れんしゅう 4ステップ（イラスト・なぞり・おいかけ・マイク）→ じゃままるくんと バトル（9もん）。「すぐ バトル！」で れんしゅうを とばせる
+- `jamamaru/index.html` … 公開用（1ファイルで動きます）。`jamamaru-icon.png` は ホーム画面の アイコン
+- ソースは よめ丸の `source/` の中（`jamamaru.html`・`src/jamamaru/`）。れんしゅうと バトルは 本体と おなじ `src/shooting/Batchiri.tsx`
+- つくりかた：`source/` で `npm run build:single:jama` → `dist-single-jama/jamamaru.html` を `jamamaru/index.html` に
+- こえの とうろく・暗証番号・合格の きじゅん・まちがいの きろくは、おなじ 端末の ひらがなよめ丸と 共通
+
+こえ：VOICEVOX:ずんだもん／VOICEVOX:黒沢冴白（じゃままるくんモード）
