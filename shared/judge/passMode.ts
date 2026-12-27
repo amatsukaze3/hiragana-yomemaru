@@ -2,7 +2,8 @@
  * 合格の きじゅん（先生が せんせいメニューで きりかえる）。
  *  - consonant（しおん ごうかく）… ふだんの 判定。子音の ある 文字は 子音まで よめて 合格（母音だけの よみは 合格に しない）
  *  - vowel（ぼおん ごうかく）… 構音が 育ちとちゅうの 子むけ。子音の ある 文字も 母音が あえば 合格（engine.ts の setVowelMode）
- * きりかえたら、先生が「しおん ごうかく」に もどすまで そのまま（この 端末の ブラウザに おぼえる。アプリごと）。
+ * きりかえたら、先生が もう いちど きりかえるまで そのまま（この 端末の ブラウザに おぼえる。アプリごと）。
+ * fallback は、まだ 一度も えらんで いない ときの きじゅん（ふつうは しおん ごうかく）。
  */
 export type PassMode = 'consonant' | 'vowel'
 
@@ -13,13 +14,14 @@ export interface PassModeStore {
   subscribe(fn: (m: PassMode) => void): () => void
 }
 
-export function createPassModeStore(key: string): PassModeStore {
+export function createPassModeStore(key: string, fallback: PassMode = 'consonant'): PassModeStore {
   const subs = new Set<(m: PassMode) => void>()
   const read = (): PassMode => {
     try {
-      return localStorage.getItem(key) === 'vowel' ? 'vowel' : 'consonant'
+      const v = localStorage.getItem(key)
+      return v === 'vowel' || v === 'consonant' ? v : fallback
     } catch {
-      return 'consonant'
+      return fallback
     }
   }
   let cur = read()

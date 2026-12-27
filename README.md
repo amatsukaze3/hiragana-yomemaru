@@ -102,6 +102,7 @@
 - `jamamaru/index.html` … 公開用（1ファイルで動きます）。`jamamaru-icon.png` は ホーム画面の アイコン
 - ソースは よめ丸の `source/` の中（`jamamaru.html`・`src/jamamaru/`）。れんしゅうと バトルは 本体と おなじ `src/shooting/Batchiri.tsx`
 - つくりかた：`source/` で `npm run build:single:jama` → `dist-single-jama/jamamaru.html` を `jamamaru/index.html` に
-- こえの とうろく・暗証番号・合格の きじゅん・まちがいの きろくは、おなじ 端末の ひらがなよめ丸と 共通
+- 合格の きじゅんは、はじめから「ぼおん ごうかく」（母音が あえば 合格）。先生方の 体験用。せんせいメニューで「しおん ごうかく」に かえられる。この きじゅんは ひらがなよめ丸と べつに おぼえる
+- こえの とうろく・暗証番号・まちがいの きろくは、おなじ 端末の ひらがなよめ丸と 共通
 
 こえ：VOICEVOX:ずんだもん／VOICEVOX:黒沢冴白（じゃままるくんモード）
