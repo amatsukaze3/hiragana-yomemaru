@@ -13,8 +13,12 @@ export { formatLog } from '../../../shared/judge/log.ts'
 export type { JudgeLogEntry }
 export type { PassMode } from '../../../shared/judge/passMode.ts'
 
-/** 合格の きじゅん（しおん ごうかく／ぼおん ごうかく）。せんせいメニューで きりかえ、もどすまで そのまま */
-export const passMode = createPassModeStore('yomemaru:passMode')
+/**
+ * 合格の きじゅん（しおん ごうかく／ぼおん ごうかく）。せんせいメニューで きりかえ、もどすまで そのまま。
+ * じゃままるくんモードの 単独アプリ（jamamaru.html）は、先生方の 体験用に はじめから ぼおん ごうかく。よめ丸とは べつに おぼえる
+ */
+const isJamaApp = typeof document !== 'undefined' && document.documentElement.dataset.app === 'jamamaru'
+export const passMode = isJamaApp ? createPassModeStore('jamamaru:passMode', 'vowel') : createPassModeStore('yomemaru:passMode')
 
 /** 判定の きろくの 保存キー（せってい の「判定の きろく」で みる） */
 const LOG_KEY = 'yomemaru:judgeLog'
